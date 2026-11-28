@@ -6,7 +6,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: MMYP App Store Connect   # name of the API key added in Codemagic > Team integrations
+      app_store_connect: markmyproperty_asc   # name of the API key added in Codemagic > Team integrations
     environment:
       flutter: stable
       xcode: latest
