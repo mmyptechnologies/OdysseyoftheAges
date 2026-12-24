@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'analytics/game_analytics.dart';
+import 'ads/game_ads.dart';
 import 'audio/game_audio.dart';
 import 'data/progress_repository.dart';
 
@@ -11,12 +12,14 @@ class AppScope extends InheritedNotifier<ProgressRepository> {
     required this.progress,
     required this.analytics,
     required this.audio,
+    this.ads = const NoopGameAds(),
     required super.child,
   }) : super(notifier: progress);
 
   final ProgressRepository progress;
   final GameAnalytics analytics;
   final GameAudio audio;
+  final GameAds ads;
 
   /// Rebuilds the caller when progress changes.
   static AppScope of(BuildContext context) {

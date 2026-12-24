@@ -367,6 +367,8 @@
   "gemsLabel": "Gems",
   "missionsDone": "Missions completed",
   "revive": "Revive",
+  "watchAdRevive": "Watch an ad to revive",
+  "adPrivacyOptions": "Ad privacy options",
   "reviveForCoins": "Revive for {count} coins",
   "@reviveForCoins": {"placeholders": {"count": {"type": "int"}}},
   "reviveFor": "Revive for {count, plural, =1{1 gem} other{{count} gems}}",

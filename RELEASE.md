@@ -2,6 +2,7 @@
 
 How to ship a store build to Google Play and the Apple App Store.
 Store text, privacy answers and content-rating answers are in [docs/store-listing.md](docs/store-listing.md); the privacy policy page is [docs/privacy.html](docs/privacy.html).
+Google Mobile Ads test-to-production setup is in [docs/monetization.md](docs/monetization.md). Do not ship the sample AdMob app IDs or test ad units.
 
 ## Release settings in this repository
 
@@ -47,7 +48,7 @@ The iOS build needs macOS with Xcode. Either:
 
 Before the first build, register the bundle id in the Apple Developer portal (Identifiers) and create the app in App Store Connect (My Apps › + › New App, bundle id above, SKU `odyssey-of-the-ages`).
 
-Then in App Store Connect: fill App Information, Pricing (Free), App Privacy ("Data Not Collected"), Age Rating (all None → 4+), the 1.0 version page (screenshots, description, keywords, support URL, review contact), pick the TestFlight build, and **Submit for Review**.
+Then in App Store Connect: fill App Information, Pricing (Free), App Privacy using Google's current Mobile Ads SDK disclosure and the SDK privacy manifest (do not select "Data Not Collected"), Age Rating (all None → 4+), the 1.0 version page (screenshots, description, keywords, support URL, review contact), pick the TestFlight build, and **Submit for Review**.
 
 ## Every later release
 

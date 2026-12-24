@@ -1010,6 +1010,18 @@ abstract class AppLocalizations {
   /// **'Revive'**
   String get revive;
 
+  /// No description provided for @watchAdRevive.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad to revive'**
+  String get watchAdRevive;
+
+  /// No description provided for @adPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy options'**
+  String get adPrivacyOptions;
+
   /// No description provided for @reviveForCoins.
   ///
   /// In en, this message translates to:

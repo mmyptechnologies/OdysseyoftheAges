@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show ValueListenableBuilder;
 import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -728,6 +729,23 @@ class _SettingsSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SoundSettings(),
+          ValueListenableBuilder<bool>(
+            valueListenable: scope.ads.privacyOptionsRequired,
+            builder: (context, required, _) => required
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: GameButton(
+                      key: const Key('settings.adPrivacyOptions'),
+                      label: l.adPrivacyOptions,
+                      icon: Icons.privacy_tip_rounded,
+                      tone: GameTone.blue,
+                      expand: true,
+                      height: 52,
+                      onPressed: scope.ads.showPrivacyOptions,
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
           const SizedBox(height: 14),
           GameButton(
             key: const Key('settings.replayIntro'),

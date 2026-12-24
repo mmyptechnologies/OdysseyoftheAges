@@ -2,5 +2,7 @@
   "@@locale": "bn",
   "updateRequiredTitle": "আপডেট প্রয়োজন",
   "updateRequiredBody": "Odyssey of the Ages-এর নতুন সংস্করণ এসেছে। খেলা চালিয়ে যেতে এখনই আপডেট করুন।",
-  "updateNow": "এখনই আপডেট করুন"
+  "updateNow": "এখনই আপডেট করুন",
+  "watchAdRevive": "বিজ্ঞাপন দেখে আবার উঠুন",
+  "adPrivacyOptions": "বিজ্ঞাপনের গোপনীয়তা বিকল্প"
 }

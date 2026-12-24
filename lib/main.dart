@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'ads/mobile_game_ads.dart';
 import 'analytics/game_analytics.dart';
 import 'app.dart';
 import 'audio/music_audio.dart';
@@ -15,5 +18,7 @@ Future<void> main() async {
   ArtLibrary.instance.load();
   final progress = await ProgressRepository.load();
   final audio = MusicAudio()..preload();
-  runApp(DwarkaRunApp(progress: progress, analytics: NoopAnalytics(), audio: audio, updateChecker: UpdateChecker.forPlatform()));
+  final ads = MobileGameAds();
+  runApp(DwarkaRunApp(progress: progress, analytics: NoopAnalytics(), audio: audio, ads: ads, updateChecker: UpdateChecker.forPlatform()));
+  unawaited(ads.initialize());
 }

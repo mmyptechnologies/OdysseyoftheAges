@@ -1,7 +1,7 @@
 # Odyssey of the Ages: store listing and forms
 
 Copy-paste text and answers for Google Play Console and App Store Connect.
-Everything here matches version 1.0.0: no ads, no purchases, no accounts, no network, progress saved on the device.
+Release builds use this app's production AdMob app and ad-unit IDs (debug/profile builds use Google's sample test ad units). Review every privacy and audience answer before release.
 
 ## Names and short text
 
@@ -41,7 +41,7 @@ FEATURES
 • Hand-painted 3D-style worlds, each with its own art, music and obstacles
 • A royal outfit for the king in every world
 • Daily rewards, missions and upgrades to power up your runs
-• Revive with the coins you earn: no ads, no purchases, ever
+• Revive with earned coins, gems or an optional rewarded ad
 • Simple one-thumb swipe controls
 • Plays offline, no account needed
 • Available in English, Hindi, Bengali, Marathi and Tamil
@@ -60,12 +60,12 @@ The first release of Odyssey of the Ages: Season 1 Jambudvīpa with all ten worl
 | Form | Answer |
 | --- | --- |
 | Privacy policy URL | https://markmyproperty.com/mmyp/odysseyoftheages (the hosted copy of `docs/privacy.html`) |
-| Play › Data safety › Does your app collect or share any of the required user data types? | **No** |
-| Play › Data safety › Is all user data encrypted in transit? | Not applicable (no data leaves the device). Play still asks; answer Yes is not needed when "No data collected" is chosen |
+| Play › Data safety › Does your app collect or share any of the required user data types? | **Yes** — Google Mobile Ads automatically collects and shares data. Review Google's current disclosure guide and map it to the Play form for the exact SDK version and settings. |
+| Play › Data safety › likely SDK data types | IP address/general location, app interactions, diagnostics, and device/account identifiers; Google says SDK data is encrypted in transit. Confirm each purpose, sharing, retention and optionality in the current form. |
 | Play › Data safety › Account deletion | Not applicable: the app has no accounts |
-| Apple › App Privacy › Do you or your third-party partners collect data from this app? | **No, we do not collect data from this app** (label shows "Data Not Collected") |
+| Apple › App Privacy › Do you or your third-party partners collect data from this app? | **Yes.** Review Google's current iOS SDK disclosure and the generated privacy manifest; report the data types and purposes that apply to this build. |
 | Apple › Export compliance (encryption) | None: `ITSAppUsesNonExemptEncryption` is set to NO in Info.plist, so App Store Connect will not ask each build |
-| Play › Ads | **No, my app does not contain ads** |
+| Play › Ads | **Yes, my app contains ads** |
 | Play › App access | All functionality is available without special access |
 | Play › Government app / Financial features / Health | No / None / None |
 
@@ -97,7 +97,7 @@ Answer **None** to every content row (cartoon or fantasy violence, realistic vio
 
 ### Play › Target audience and content
 
-Age groups: **9–12, 13–15, 16–17, 18+**. The game is child-friendly and already meets the Families policy (no ads, no ad SDKs, no data collection, no purchases), so the listing is declared suitable for children.
+Age groups: **9–12, 13–15, 16–17, 18+**. The game is child-friendly and uses child-directed Google Mobile Ads requests. Before release, complete Play's Families and ads requirements, configure AdMob for child-appropriate ads, and verify that the chosen inventory and SDK version are permitted for the declared age groups.
 
 ## Graphics
 

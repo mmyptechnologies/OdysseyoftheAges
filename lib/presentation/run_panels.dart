@@ -285,6 +285,8 @@ class RevivePanel extends StatefulWidget {
     required this.coins,
     required this.onRevive,
     required this.onReviveWithCoins,
+    required this.rewardedReady,
+    required this.onWatchAd,
     required this.onDecline,
   });
 
@@ -293,6 +295,8 @@ class RevivePanel extends StatefulWidget {
   final int coins;
   final VoidCallback onRevive;
   final VoidCallback onReviveWithCoins;
+  final ValueListenable<bool> rewardedReady;
+  final Future<bool> Function() onWatchAd;
   final VoidCallback onDecline;
 
   static const time = Duration(seconds: 5);
@@ -312,6 +316,13 @@ class _RevivePanelState extends State<RevivePanel> with SingleTickerProviderStat
   void dispose() {
     _t.dispose();
     super.dispose();
+  }
+
+  Future<void> _watchAd() async {
+    _t.stop();
+    final revived = await widget.onWatchAd();
+    if (!mounted || revived) return;
+    _t.forward();
   }
 
   @override
@@ -376,6 +387,22 @@ class _RevivePanelState extends State<RevivePanel> with SingleTickerProviderStat
               tone: GameTone.orange,
               height: 56,
               onPressed: reviveCoinCost <= widget.coins ? widget.onReviveWithCoins : null,
+            ),
+            ValueListenableBuilder<bool>(
+              valueListenable: widget.rewardedReady,
+              builder: (context, ready, _) => ready
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: GameButton(
+                        key: const Key('revive.ad'),
+                        label: l.watchAdRevive,
+                        icon: Icons.play_circle_fill_rounded,
+                        tone: GameTone.blue,
+                        height: 56,
+                        onPressed: _watchAd,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
             ),
             const SizedBox(height: 8),
             TextButton(

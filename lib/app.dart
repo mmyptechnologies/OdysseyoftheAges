@@ -3,6 +3,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalization
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 
 import 'analytics/game_analytics.dart';
+import 'ads/game_ads.dart';
 import 'app_scope.dart';
 import 'audio/game_audio.dart';
 import 'data/progress_repository.dart';
@@ -22,11 +23,12 @@ const appLocalizationsDelegates = <LocalizationsDelegate<Object>>[
 
 /// The Odyssey of the Ages app. Services are passed in so tests can use fakes.
 class DwarkaRunApp extends StatelessWidget {
-  const DwarkaRunApp({super.key, required this.progress, required this.analytics, required this.audio, this.locale, this.updateChecker = const NoUpdateChecker()});
+  const DwarkaRunApp({super.key, required this.progress, required this.analytics, required this.audio, this.ads = const NoopGameAds(), this.locale, this.updateChecker = const NoUpdateChecker()});
 
   final ProgressRepository progress;
   final GameAnalytics analytics;
   final GameAudio audio;
+  final GameAds ads;
   final Locale? locale;
 
   /// Blocks play until the player updates when the store has a newer version.
@@ -42,6 +44,7 @@ class DwarkaRunApp extends StatelessWidget {
       progress: progress,
       analytics: analytics,
       audio: audio,
+      ads: ads,
       child: MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         debugShowCheckedModeBanner: false,

@@ -3,6 +3,9 @@
         android:label="Odyssey of the Ages"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-7762355079138202~7965617203" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

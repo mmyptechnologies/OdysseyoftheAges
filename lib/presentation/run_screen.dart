@@ -214,8 +214,10 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
     if (!mounted || _phase == _Phase.gameOver || _phase == _Phase.complete) return;
     final progress = AppScope.read(context).progress;
     final cost = reviveCost(_game.sim.revives);
-    if (!_autopilot && _game.sim.revives < maxRevives && (progress.gems >= cost || progress.wallet >= reviveCoinCost)) {
-      AppScope.read(context).audio.pauseMusic();
+    final scope = AppScope.read(context);
+    final canWatchAd = scope.ads.rewardedReady.value;
+    if (!_autopilot && _game.sim.revives < maxRevives && (progress.gems >= cost || progress.wallet >= reviveCoinCost || canWatchAd)) {
+      scope.audio.pauseMusic();
       setState(() => _phase = _Phase.revive);
     } else {
       _finishRun(finished: false);
@@ -229,6 +231,18 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
         : await scope.progress.spendGems(reviveCost(_game.sim.revives));
     if (!paid) return;
     if (!mounted) return;
+    _continueAfterRevive(scope);
+  }
+
+  Future<bool> _reviveWithAd() async {
+    final scope = AppScope.read(context);
+    final earned = await scope.ads.showRewarded();
+    if (!earned || !mounted) return false;
+    _continueAfterRevive(scope);
+    return true;
+  }
+
+  void _continueAfterRevive(AppScope scope) {
     _game.revive();
     scope.audio.resumeMusic();
     if (widget.intro) {
@@ -236,6 +250,18 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
     } else {
       setState(() => _phase = _Phase.playing);
     }
+  }
+
+  Future<void> _retryFromResults() async {
+    final scope = AppScope.read(context);
+    await scope.ads.showInterstitialIfDue();
+    if (mounted) _restart();
+  }
+
+  Future<void> _leaveResults() async {
+    final scope = AppScope.read(context);
+    await scope.ads.showInterstitialIfDue();
+    if (mounted) _back();
   }
 
   Future<void> _finishRun({required bool finished}) async {
@@ -466,10 +492,12 @@ class _RunScreenState extends State<RunScreen> with WidgetsBindingObserver {
                   coins: scope.progress.wallet,
                   onRevive: _revive,
                   onReviveWithCoins: () => _revive(withCoins: true),
+                  rewardedReady: scope.ads.rewardedReady,
+                  onWatchAd: _reviveWithAd,
                   onDecline: () => _finishRun(finished: false),
                 ),
               if (_phase == _Phase.gameOver || _phase == _Phase.complete)
-                ResultsPanel(realm: widget.realm, result: _result, cause: _cause, onRetry: _restart, onHome: _back),
+                ResultsPanel(realm: widget.realm, result: _result, cause: _cause, onRetry: _retryFromResults, onHome: _leaveResults),
             ],
           ),
         ),

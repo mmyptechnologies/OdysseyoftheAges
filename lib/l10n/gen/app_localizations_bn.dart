@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -540,6 +539,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get revive => 'Revive';
+
+  @override
+  String get watchAdRevive => 'বিজ্ঞাপন দেখে আবার উঠুন';
+
+  @override
+  String get adPrivacyOptions => 'বিজ্ঞাপনের গোপনীয়তা বিকল্প';
 
   @override
   String reviveForCoins(int count) {
